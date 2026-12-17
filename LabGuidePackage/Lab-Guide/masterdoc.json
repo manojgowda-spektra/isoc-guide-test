@@ -1,0 +1,45 @@
+[
+  {
+    "Name": "Build a Managed Security Practice: ISOC + Multitenancy + Security Copilot",
+    "Language": "English",
+    "BaseURL": "https://github.com/manojgowda-spektra/isoc-guide-test",
+    "Files": [
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/GettingStarted-V2.md",
+        "Order": 1
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_01.md",
+        "Order": 2
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_02.md",
+        "Order": 3
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_03.md",
+        "Order": 4
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_04.md",
+        "Order": 5
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_05.md",
+        "Order": 6
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_06.md",
+        "Order": 7
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_07.md",
+        "Order": 8
+      },
+      {
+        "RawFilePath": "https://raw.githubusercontent.com/manojgowda-spektra/isoc-guide-test/main/LabGuidePackage/Lab-Guide/Lab-Guide/Lab_08.md",
+        "Order": 9
+      }
+    ]
+  }
+]
