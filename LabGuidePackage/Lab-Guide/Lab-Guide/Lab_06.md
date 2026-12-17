@@ -164,13 +164,13 @@ In this task, you will manage incidents, alerts and cases across tenants.
 
    ![](./media/L06-E3-T1-04-manage-case-pane.png)
 
-1. Select **Incidents & alerts**, and then select **Alerts**.
+1. Select **Incidents & alerts**, and then select **Alerts**. If the list is empty, select **Reset all** to clear the default status filter. The Lab 3 alert was resolved in Lab 4.
 
-1. Select an alert. In the flyout, select **Manage alert**. In the pane (1), review what you can set: status, assignment, classification, and a comment.
+1. Select the check box of the alert, and then select **Manage alerts (1)** (the pencil icon) on the toolbar. In the **Manage alerts** pane **(2)**, review what you can set: **Status**, **Assign to**, **Classification** and **Comment**.
 
    ![](./media/L06-E3-T1-06-manage-alert-pane.png)
 
-1. Select two alerts, and then select **Manage alerts**. Enter a comment (1), and then select **Save (2)**. If only one alert is listed, select it, select **Manage alert**, enter the comment, and select **Save**.
+1. In **Comment (1)**, enter `Reviewed from the multitenant portal (Lab 06)`, and then select **Save (2)**. If more than one alert is listed, you can select several alerts and manage them together.
 
    ![](./media/L06-E3-T1-07-manage-alerts-comment.png)
 
@@ -229,7 +229,7 @@ In this task, you will distribute content with a distribution profile.
 
 1. Go to `https://security.microsoft.com` and sign in to the MSSP tenant.
 
-1. Select **Investigation & response** > **Detection** > **Custom detection rules**. If a rule named `ISOC-Lab06-<inject key="DeploymentID" enableCopy="false"/>` already exists, skip the rule creation steps and continue with the step that opens **Content distribution**.
+1. Select **Investigation & response** > **Hunting** > **Custom detection rules**. If a rule named `ISOC-Lab06-<inject key="DeploymentID" enableCopy="false"/>` already exists, skip the rule creation steps and continue with the step that opens **Content distribution**.
 
 1. Select **Investigation & response** > **Advanced hunting**, and enter the following query:
 
@@ -250,16 +250,16 @@ In this task, you will distribute content with a distribution profile.
 1. On the **General** page, enter the following values, keep the query, and select **Next**:
 
    - **Detection name**: `ISOC-Lab06-<inject key="DeploymentID" enableCopy="false"/>`
-   - **Frequency**: keep the default
+   - **Rule Description**: enter a short description
+   - **Frequency**: keep the default, **Continuous (NRT)**
    - **Severity**: **Low**
-   - **Category**: if it is required, select **Suspicious activity**
-   - **Description**: enter a short description
+   - **MITRE ATT&CK**: optional, leave it empty
 
 1. On the **Alert settings** page, set **Alert title** to `ISOC Lab 06 test alert`, enter a description, and select **Next**.
 
 1. Keep the defaults on **Incident settings**, **Automated actions**, and **Scope**, and select **Next** on each page.
 
-1. On **Review and create**, select **Create**. If the portal shows **Submit** instead, select **Submit**.
+1. On **Review and create**, select **Submit**. The portal returns to **Advanced hunting**.
 
 1. Go to `https://mto.security.microsoft.com`, select **Multi-tenant management**, and then select **Content distribution**.
 
@@ -267,23 +267,23 @@ In this task, you will distribute content with a distribution profile.
 
 1. On the **Details** tab, enter the name `Profile-<inject key="DeploymentID" enableCopy="false"/>` and a description such as `Lab 06 content distribution profile`. Select **Next**.
 
-1. On the **Assign tenants** tab, select **Add tenant**, select your tenant (1) or the customer tenant, and select **Add**. Select **Next**.
+1. On the **Assign tenants** tab, select **Add tenant** > **From tenant list**, select your tenant **(1)** or the customer tenant, and select **Add (2)**. Select **Next**.
 
    ![](./media/L06-E3-T3-12-assign-tenants-pane.png)
 
 1. On the **Select content type** tab, all content types are selected by default. Clear all except **Custom detection rules**, and select **Next**.
 
-1. On the **Custom detection rules** tab, select **Add content**, select the rule `ISOC-Lab06-<inject key="DeploymentID" enableCopy="false"/>` (1), and select **Add to distribution profile**.
+1. On the **Custom detection rules** tab, select **Add content**. In **Search**, enter `ISOC-Lab06`, select the rule `ISOC-Lab06-<inject key="DeploymentID" enableCopy="false"/>` **(1)**, and select **Add to distribution profile (2)**.
 
    ![](./media/L06-E3-T3-13-select-detection-rules-pane.png)
 
    > **Note:** Endpoint security policies can be distributed only if the tenant uses Microsoft Defender for Endpoint. This lab distributes a custom detection rule only.
 
-1. On the **Device groups** tab, select **Single scope**, and then select **Next**.
+1. On the **Device groups** tab, keep **Single scope** selected, and then select **Next**.
 
 1. On the **Summary** tab, review the details. Leave **Sync all authorized tenants** selected.
 
-1. Select **Submit**, and then close the **Done** page.
+1. Select **Submit**. The portal returns to the **Content distribution** list and shows **Submitted success**.
 
 1. Check that the new profile (1) appears in the distribution profiles list.
 
@@ -291,7 +291,7 @@ In this task, you will distribute content with a distribution profile.
 
    ![](./media/L06-E3-T3-18-profile-list.png)
 
-1. Go to `https://security.microsoft.com`, and select **Investigation & response** > **Detection** > **Custom detection rules**. Check that the distributed rule is listed. When the target is your own tenant, the copy has **(1)** after its name. In a customer tenant, sign in to that tenant's portal to check.
+1. Go to `https://security.microsoft.com`, and select **Investigation & response** > **Hunting** > **Custom detection rules**. Check that the distributed rule is listed. When the target is your own tenant, the copy has **(1)** after its name. In a customer tenant, sign in to that tenant's portal to check.
 
 ## Summary
 

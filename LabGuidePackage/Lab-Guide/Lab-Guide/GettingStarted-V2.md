@@ -81,7 +81,7 @@ The architecture for this lab involves the following key components:
 
 - **Cases:** Incident and generic cases with a custom field, a custom status and an SLA policy.
 
-- **Workbooks:** Interactive reports in Dashboards & reports.
+- **Workbooks:** Interactive reports under Microsoft Sentinel > Threat management.
 
 - **Threat intelligence:** Intel explorer, threat analytics reports and threat intelligence tables in advanced hunting.
 

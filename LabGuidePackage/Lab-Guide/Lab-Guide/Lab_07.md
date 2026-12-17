@@ -178,7 +178,7 @@ In this task, you will use the Threat Intelligence Briefing Agent.
 
 1. In the Defender portal, select **Threat intelligence** > **Overview**.
 
-1. Look at the Threat Intelligence Briefing Agent card. If it shows **No access (1)**, as in the picture, the agent is not set up for your account. Read the rest of this task as a walkthrough. If it shows **Set up agent**, do not select it, and read the rest of this task as a walkthrough.
+1. Look at the Threat Intelligence Briefing Agent card. If it shows **Set up agent (1)**, as in the picture, the agent is not set up yet. Do not select it, and read the rest of this task as a walkthrough. If it shows **No access**, the agent is not set up for your account. Read the rest of this task as a walkthrough.
 
    ![](./media/L07-E2-T2-02-briefing-agent-no-access.png)
 

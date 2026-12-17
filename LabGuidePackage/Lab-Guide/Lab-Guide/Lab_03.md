@@ -19,7 +19,7 @@ In this lab, you will perform the following:
 
 In this task, you will create an analytics rule that raises a test alert. A new tenant has no alerts, so the rule raises one on demand. Each alert from this rule creates an incident, which appears as an incident case under **Cases** > **Incident**. You use the same incident case in Lab 4, Task 1 (Work an incident case).
 
-1. In the Microsoft Defender portal at `https://security.microsoft.com`, go to **Investigation & response** > **Detection** > **Analytics**.
+1. In the Microsoft Defender portal at `https://security.microsoft.com`, go to **Microsoft Sentinel** > **Configuration** > **Analytics**.
 
 1. Select **Create (1)** > **Scheduled query rule (2)**.
 
@@ -98,9 +98,9 @@ In this task, you will configure an integration profile for Microsoft Graph.
    - **Email:** <inject key="AzureAdUserEmail"></inject>
    - **Temporary Access Pass:** <inject key="AzureAdUserPassword"></inject>
 
-1. In the left menu, select **Automation**.
+1. In the left menu, select **Microsoft Sentinel** > **Configuration** > **Automation**. If an **Introducing native, AI-powered automation** dialog opens, select **Close**.
 
-1. Select the **Integration profiles (1)** tab, and then select **Create (2)** > **Integration profile (3)**.
+1. Select the **Integration profiles (1)** tab, and then select **Create (2)**.
 
    ![](./media/L03-E1-T2-02-automation-create-menu.png)
 
@@ -132,7 +132,9 @@ In this task, you will generate the playbook.
 
    ![](./media/L03-E2-T1-01-playbooks-tab.png)
 
-1. Select **Create** > **Generated playbook**.
+1. At the top right of the page, select **Create (1)** > **Generated playbook (2)**.
+
+   ![](./media/L03-E2-T1-02-create-generated-playbook-menu.png)
 
 1. Enter a name for the playbook, for example `Alert-Enrichment-Playbook` (1), keep **Input type** set to **Alert**, and select **Continue (2)**. An embedded Visual Studio Code environment opens with the playbook generator. Close the welcome dialog if it appears, and wait about 30 seconds for the editor to load.
 
@@ -158,7 +160,7 @@ In this task, you will generate the playbook.
 
 1. When the generator asks for an alert ID, get one from the Defender portal. Open a second tab, go to **Cases** > **Incident**, open the `ISOC-Lab-Test-Incident` incident case, select **Artifacts** > **Alerts**, open the alert, and copy the **Alert ID**. It starts with `sn`. Paste it in the chat, and select **Proceed with test**.
 
-   > **Note:** If no `ISOC-Lab-Test-Incident` incident case exists yet, go to **Investigation & response** > **Detection** > **Analytics**, select `ISOC-Lab-Test-Incident`, select **Disable**, and then select **Enable**. Wait 5 to 10 minutes for the incident case to appear. If the **Incident** list shows **No incident cases found**, remove the **Priority score** filter.
+   > **Note:** If no `ISOC-Lab-Test-Incident` incident case exists yet, go to **Microsoft Sentinel** > **Configuration** > **Analytics**, select `ISOC-Lab-Test-Incident`, select **Disable**, and then select **Enable**. Wait 5 to 10 minutes for the incident case to appear. If the **Incident** list shows **No incident cases found**, remove the **Priority score** filter.
 
 1. Wait for the test to finish, and then select **Finalize** if it is offered. The generator reports that the playbook task is completed **(1)**.
 
@@ -190,29 +192,29 @@ In this task, you will create an automation rule that runs the playbook when a h
 
    ![](./media/L03-E1-T3-03-automation-rule-trigger-options.png)
 
-1. Under **Workspaces**, select **Microsoft-Sentinel-Workspace**. Under **Sentinel Scope**, select **All available and future Sentinel scopes**.
+1. Keep **Workspaces** and **Sentinel Scope** as they are. By default they include all workspaces and all available and future Sentinel scopes.
 
-1. Under **Conditions**, select **Alert Severity** **Equals** **High**.
+1. Under **Conditions**, select **Add**, and set **Alert Severity** **Equals** **High**. Scroll the value list to find **High**.
 
 1. Under **Action**, select **Run generated playbook (1)** and choose **Alert-Enrichment-Playbook** (2). The playbook shows an **Inactive** badge. Select **Activate playbook (3)** below it.
 
    ![](./media/L03-E2-T2-02-rule-action-run-generated-playbook.png)
 
-1. In the **Review generated playbook** dialog, select **Activate anyway (4)**.
+1. In the **Review generated playbook** dialog, select **Activate anyway (1)**.
 
    ![](./media/L03-E2-T2-03-activate-playbook-dialog.png)
 
-1. Keep **Status** set to **Active**, and select **Save**. **Save** stays unavailable until the selected playbook is active.
+1. Keep **Status** set to **Active**, and select **Create**. **Create** stays unavailable until the selected playbook is active.
 
-1. Reload the page and confirm that the rule appears in the **Automation rules** list with the status **Active**.
+1. Reload the page and confirm that the rule **(1)** appears in the **Automation rules** list with the status **Active (2)**.
 
    ![](./media/L03-E1-T3-05-automation-rule-listed.png)
 
    > **Note:** The list can show 0 items right after you create the rule. Reload the page to see it.
 
-1. Wait for a new high severity alert. The rule runs for every new high severity alert. If you do not want to wait for the 5-hour schedule of `ISOC-Lab-Test-Incident`, go to **Investigation & response** > **Detection** > **Analytics**, select `ISOC-Lab-Test-Incident`, select **Disable**, and then select **Enable**. A new incident case appears within about 5 to 10 minutes.
+1. Wait for a new high severity alert. The rule runs for every new high severity alert. If you do not want to wait for the 5-hour schedule of `ISOC-Lab-Test-Incident`, go to **Microsoft Sentinel** > **Configuration** > **Analytics**, select `ISOC-Lab-Test-Incident`, select **Disable**, and then select **Enable**. A new incident case appears within about 5 to 10 minutes.
 
-1. Go to **Cases** > **Incident**. If the list shows **No incident cases found**, remove the **Priority score** filter (1), because the lab cases have a low priority score.
+1. Go to **Cases** > **Incident**. If the list shows **No incident cases found**, select **X** on the **Priority score** filter, because the lab cases have a low priority score. Confirm that a new `ISOC-Lab-Test-Incident` case **(1)** is listed with the priority score **1 (2)**.
 
    ![](./media/L03-cases-list-priority-filter-removed.png)
 

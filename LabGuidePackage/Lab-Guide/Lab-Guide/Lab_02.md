@@ -24,19 +24,15 @@ In this task, you will install the Azure Activity solution from Content hub into
    - **Email:** <inject key="AzureAdUserEmail"></inject>
    - **Temporary Access Pass:** <inject key="AzureAdUserPassword"></inject>
 
-1. Go to **Content management** > **Content hub**.
+1. Go to **Microsoft Sentinel** > **Content management** > **Content hub**.
 
 1. In **Search**, type `Azure Activity`.
 
-1. Select the **Azure Activity** solution. The details panel opens and shows the content it includes, for example one data connector.
+1. Select the check box of the **Azure Activity** solution. The details panel opens and shows the content it includes, for example one data connector. In the details panel, select **Install (1)**.
 
-1. Select **View details**, and then select **Create**.
+   ![](./media/L02-T1-01-azure-activity-install.png)
 
-1. On the **Basics** tab, select the Azure subscription for this lab, the resource group **Microsoft-Sentinel-Resource-Group** and the workspace **Microsoft-Sentinel-Workspace**.
-
-1. Select **Next** until the **Review + create** tab opens. Wait for validation to complete, and then select **Create**.
-
-1. Wait about a minute for the installation to complete. Return to **Content management** > **Content hub** and select **Refresh**. Confirm the status of **Azure Activity (2)** shows **Installed**. The **Installed** counter **(1)** at the top includes the new solution.
+1. Wait about a minute for the installation to complete. Return to **Microsoft Sentinel** > **Content management** > **Content hub** and select **Refresh**. Confirm that the **Installed** counter **(1)** at the top shows **1**. While the content installs, the solution row can show **Status unavailable**.
 
    ![](./media/L02-E1-T1-06-azure-activity-installed.png)
 
@@ -48,9 +44,9 @@ In this task, you will enable a data connector.
 
 1. Select the **Connectors** tab and confirm the **Workspace** shown at the top is the workspace you created in Lab 1.
 
-1. Select **Add a connector (1)**.
+1. Select **Add a connector**.
 
-1. In **Search for content (2)**, type `Azure Activity` and select **Azure Activity (3)**.
+1. In **Search for content (1)**, type `Azure Activity` and select **Azure Activity (2)**.
 
    ![](./media/L02-E1-T2-03-add-connector-azure-activity.png)
 
@@ -58,7 +54,7 @@ In this task, you will enable a data connector.
 
    ![](./media/L02-E1-T2-04-azure-activity-flyout.png)
 
-1. The **Connector details** page opens in the Defender portal. Scroll to **2. Connect your subscriptions through diagnostic settings new pipeline** and select **Launch Azure Policy Assignment wizard (1)**. The **Assign policy** page opens in a new Azure portal tab.
+1. The **Azure Activity** connector page opens in the Azure portal in a new tab. Scroll to **2. Connect your subscriptions through diagnostic settings new pipeline** and select **Launch Azure Policy Assignment wizard (1)**. The **Assign policy** page opens in a new Azure portal tab.
 
    ![](./media/L02-E1-T2-05-connector-details-launch-wizard.png)
 
@@ -127,7 +123,7 @@ In this task, you will connect an Azure DevOps repository to your workspace. You
 
 1. Select **Billing**. If **Set up billing** appears, select it, select the Azure subscription for this lab, and then select **Save**. The deployment pipeline runs on Microsoft-hosted agents, and the organization gets its free Microsoft-hosted parallel job only when it is linked to an Azure subscription.
 
-1. Return to the Defender portal tab at `https://security.microsoft.com`, go to **Content management** > **Repositories**, and then select **Add new**.
+1. Return to the Defender portal tab at `https://security.microsoft.com`, go to **Microsoft Sentinel** > **Content management** > **Repositories**, and then select **Add new**.
 
 1. On the **Create new deployment connection** page, fill in the form as follows:
 
@@ -198,11 +194,11 @@ In this task, you will connect an Azure DevOps repository to your workspace. You
 
    > **Note:** If the run fails with `No hosted parallelism has been purchased or granted`, the organization is not linked to an Azure subscription. Select **Organization settings** > **Billing**, link the Azure subscription for this lab, and then run the pipeline again.
 
-1. Return to the Defender portal tab, go to **Content management** > **Repositories**, and select **Refresh**. Confirm that **Last deployment status** shows **Succeeded (1)**.
+1. Return to the Defender portal tab, go to **Microsoft Sentinel** > **Content management** > **Repositories**, and select **Refresh**. Confirm that **Last deployment status** shows **Succeeded (1)**.
 
    ![](./media/L02-E2-T1-08-repositories-succeeded.png)
 
-1. Go to **Investigation & response** > **Detection** > **Analytics** and confirm that **ISOC repo rule - role assignment created** is in the list with the status **Disabled**.
+1. Go to **Microsoft Sentinel** > **Configuration** > **Analytics** and confirm that **ISOC repo rule - role assignment created** is in the list with the status **Disabled**.
 
 > **Note:** After each deployment, the pipeline commits a tracking file to the `.sentinel` folder of your repository. This is expected and does not start another deployment.
 
@@ -230,19 +226,17 @@ In this task, you will turn on UEBA, sync Microsoft Entra ID, and connect the Mi
 
    ![](./media/L02-E2-T2-07-ueba-entra-sync-enabled.png)
 
-1. Under **2. Connect data sources**, go to **Microsoft XDR data sources**. Select the check box in the table header to select all available sources, and then select **Connect**.
+1. Under **2. Connect data sources**, the **Microsoft Sentinel data sources** table lists the sources that UEBA can use. Select **Connect available data sources (1)**.
 
-   > **Note:** These Microsoft 365 E5 sources, for example **Signin Logs**, **Audit Logs** and **Device Logon Events**, don't need to be ingested into the workspace. The section is available only after a directory service shows **Sync enabled** and only when your primary workspace is selected. If the section prompts you to switch workspaces, select your primary workspace in **Current selected workspace**, and then select **Apply**.
+   ![](./media/L02-E2-T2-08-ueba-connect-available.png)
 
-1. Confirm that each selected source shows the status **Connected**.
+   > **Note:** The Microsoft 365 E5 sources from Microsoft Defender XDR, for example **Device Logon Events**, don't need to be ingested into the workspace. The section is available only after a directory service shows **Sync enabled** and only when your primary workspace is selected. If the section prompts you to switch workspaces, select your primary workspace in **Current selected workspace**, and then select **Apply**.
 
-1. Scroll to the table of **Microsoft Sentinel data sources**. Select the check box of **Azure Activity**, the source you connected in Task 2, and then select **Connect**.
-
-   > **Note:** If **Azure Activity** shows **Data source is not ingested to Sentinel**, the first events have not arrived yet. Skip this step and the next one. Come back to this page and connect the source after you finish Lab 3, Tasks 1 and 2.
-
-1. Wait a few seconds, and confirm **Azure Activity** shows the status **Connected (1)**.
+1. Wait a few seconds, and confirm that **Device Logon Events** shows the status **Connected (1)**.
 
    ![](./media/L02-E2-T2-09-ueba-sources-connected.png)
+
+1. Find **Azure Activity**, the source you connected in Task 2. If it shows **Data source is not ingested to Sentinel**, the first events have not arrived yet. Come back to this page after you finish Lab 3, Tasks 1 and 2, select the check box of **Azure Activity**, and then select **Connect**.
 
 > **Congratulations** on completing the task! Now, it's time to validate it. Here are the steps:
 > - Hit the Validate button for the corresponding task. If you receive a success message, you can proceed to the next task.

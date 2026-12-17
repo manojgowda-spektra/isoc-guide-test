@@ -59,7 +59,7 @@ In this task, you will investigate with Intel explorer.
 
    > **Note:** Do not open suspicious indicators in a web browser. Search for them only in Intel explorer.
 
-1. Review the tabs (1) and their counts: **Campaigns**, **Indicators**, **Attack patterns**, **Identities**, **Threat actors**, **Tools**, **Vulnerabilities** and **Reports**. Select a tab to see its results.
+1. Review the tabs (1) and their counts: **Campaigns**, **Indicators**, **Attack patterns**, **Identities**, **Threat actors** and **Tools**. Select a tab to see its results.
 
    ![](./media/L05-E1-T2-02-explorer-results-tabs.png)
 
@@ -107,24 +107,11 @@ In this task, you will read a threat analytics report.
 
 ## Task 4: Query Threat Intelligence
 
-In this task, you will query Microsoft built-in threat intelligence and the Microsoft Sentinel threat intelligence tables in advanced hunting.
+In this task, you will query the Microsoft Sentinel threat intelligence tables in advanced hunting.
 
 1. In the Microsoft Defender portal, select **Investigation & response** > **Advanced hunting**. You can also select **Advanced hunting** in the left rail. If the **Try out guided hunting** dialog opens, select **Not now**.
 
-1. In the query editor, enter the following query. It lists active Microsoft built-in threat intelligence indicators, which need no connector.
-
-   ```kusto
-   ThreatIntelEntities
-   | where IsActive == true and Revoked == false
-   | project Modified, ObservableKey, ObservableValue, Confidence, ValidUntil
-   | take 20
-   ```
-
-1. Select **Run query**. If a **Full screen is available** tip appears, select **Done**.
-
-1. Review the results. Each row is an indicator from Microsoft threat intelligence. `ObservableKey` shows the kind of observable, such as a domain name or an IP address, `ObservableValue` shows its value, and `Confidence` is a score from 0 to 100. Do not open the indicator values in a web browser.
-
-1. Replace the query with the following query. It lists the latest version of each indicator ingested in the last 14 days, and keeps only indicators that are not deleted. `ThreatIntelIndicators` and `ThreatIntelObjects` hold threat intelligence that Microsoft Sentinel connectors ingest into the workspace.
+1. In the query editor, enter the following query. It lists the latest version of each indicator ingested in the last 14 days, and keeps only indicators that are not deleted. `ThreatIntelIndicators` and `ThreatIntelObjects` hold threat intelligence that Microsoft Sentinel connectors ingest into the workspace.
 
    ```kusto
    ThreatIntelIndicators
@@ -135,11 +122,11 @@ In this task, you will query Microsoft built-in threat intelligence and the Micr
    | take 20
    ```
 
-1. Select **Run query (1)**.
+1. Select **Run query (1)**. If a **Full screen is available** tip appears, select **Done**.
 
    ![](./media/L05-E2-T1-01-hunting-indicators-query.png)
 
-1. Review the results. The query returns no results, because no threat intelligence connector is set up in this tenant. Note this and continue.
+1. Review the results. The query returns no results, because no threat intelligence connector is set up in this tenant. When a connector is set up, each row is an indicator: `ObservableKey` shows the kind of observable, such as a domain name or an IP address, `ObservableValue` shows its value, and `Confidence` is a score from 0 to 100. Do not open indicator values in a web browser.
 
 1. Replace the query with the following query. It lists threat actor objects.
 
@@ -154,7 +141,7 @@ In this task, you will query Microsoft built-in threat intelligence and the Micr
    | take 20
    ```
 
-1. Select **Run query (1)**. This query also returns 0 rows. Compare this with the first query: Microsoft built-in threat intelligence is in `ThreatIntelEntities` and needs no connector, while `ThreatIntelIndicators` and `ThreatIntelObjects` fill only when a connector ingests threat intelligence into the workspace.
+1. Select **Run query (1)**. This query also returns 0 rows. `ThreatIntelIndicators` and `ThreatIntelObjects` fill only when a threat intelligence connector ingests threat intelligence into the workspace. The Microsoft threat intelligence that you reviewed in Tasks 1 to 3 is available in the portal without a connector.
 
    ![](./media/L05-E2-T1-02-hunting-threat-actors-query.png)
 
@@ -180,9 +167,7 @@ In this task, you will review zero-day and emerging threat intelligence, and che
 
 1. Select the **Vulnerabilities** tab, and open the vulnerability profile for the CVE.
 
-1. Go to **Exposure management** > **Vulnerability management** > **Overview**. The **Vulnerability management (1)** dashboard opens with an **Endpoint** tab and a **Cloud (2)** tab. In this tenant the **Endpoint** tab shows an exposure score of 0/100 and **No data**.
-
-1. Select the **Cloud (2)** tab. It shows the message **Monitor your cloud security in Defender (3)**, because no cloud environments and no endpoint devices are connected, so the dashboard has no vulnerability data to show.
+1. Go to **Exposure management** > **Vulnerability management** > **Overview**. The **Vulnerability management (1)** dashboard opens on the **Cloud (2)** tab. It shows the message **Monitor your cloud security in Defender (3)**, because no cloud environments and no endpoint devices are connected, so the dashboard has no vulnerability data to show.
 
    ![](./media/L05-E2-T2-02-vulnerability-management-overview.png)
 

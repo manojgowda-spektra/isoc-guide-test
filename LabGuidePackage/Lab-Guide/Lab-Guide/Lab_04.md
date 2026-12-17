@@ -31,7 +31,7 @@ In this task, you will work an incident case.
 
    ![](./media/L04-E1-T1-01-cases-list.png)
 
-   > **Note:** The `ISOC-Lab-Test-Incident` analytics rule that you created in Lab 3, Task 1 (Create an analytics rule that raises a test alert) raises the incident case for this task. If the list shows **No incident cases found**, remove the **Priority score** filter, because the lab cases have a low priority score. If there is still no case, go to **Investigation & response** > **Detection** > **Analytics**, select `ISOC-Lab-Test-Incident`, select **Disable**, and then select **Enable**. The incident case appears within a few minutes. If no case appears after 5 minutes, continue with Task 2 and come back to this task later.
+   > **Note:** The `ISOC-Lab-Test-Incident` analytics rule that you created in Lab 3, Task 1 (Create an analytics rule that raises a test alert) raises the incident case for this task. If the list shows **No incident cases found**, remove the **Priority score** filter, because the lab cases have a low priority score. If there is still no case, go to **Microsoft Sentinel** > **Configuration** > **Analytics**, select `ISOC-Lab-Test-Incident`, select **Disable**, and then select **Enable**. The incident case appears within a few minutes. If no case appears after 5 minutes, continue with Task 2 and come back to this task later.
 
 1. Select the `ISOC-Lab-Test-Incident` case (1). The analytics rule that you created in Lab 3 raised it.
 
@@ -39,7 +39,7 @@ In this task, you will work an incident case.
 
    > **Note:** If several cases have this name, select the first one. If a tour called **Overview** opens on the case page, close it with **X**. If the **Copilot** pane opens on the right, close it.
 
-1. At the top right of the case, select **Edit (1)** (the pencil icon) to open **Manage case**. If you do not see the pencil icon, select the **More actions** menu (the three dots), and then select **Manage case**.
+1. At the top right of the case, select **Manage case (1)** (the pencil icon). If you do not see the pencil icon, select the **More actions** menu (the three dots), and then select **Manage case**.
 
    ![](./media/L04-E1-T1-02-case-page.png)
 
@@ -47,9 +47,11 @@ In this task, you will work an incident case.
 
    ![](./media/L04-E1-T1-03-manage-case-pane.png)
 
-1. Under the case name, open the **Status (1)** list and select **Open (2)**. Open the **Severity (3)** list and select **Medium**. Each change saves as soon as you select it.
+1. Under the case name, open the **Status (1)** list and select **Open (2)**. The change saves as soon as you select it.
 
    ![](./media/L04-E1-T1-05-status-list.png)
+
+1. Open the **Severity (1)** list and select **Medium (2)**.
 
    ![](./media/L04-E1-T1-04b-severity-list.png)
 
@@ -77,7 +79,7 @@ In this task, you will work a generic case.
 
    > **Note:** The first time you open the **Generic** tab, a **Welcome to Cases** pop-up can appear. Select **Got it**.
 
-1. Select **Create (1)**. In **Case name**, replace the default text with `Lab 04 generic case`, and then select **Save (2)**.
+1. Select **Create (1)**. In **Case name (2)**, replace the default text **New case** with `Lab 04 generic case`, and then select **Save** at the bottom of the pane.
 
    ![](./media/L04-E1-T2-02-create-generic-case-pane.png)
 
@@ -115,7 +117,7 @@ In this task, you will configure the case template for generic cases. A case tem
 
 1. Make sure that the browser address bar shows `security.microsoft.com` and not `mto.security.microsoft.com`.
 
-1. Select **Cases**, and then select **Case management settings (1)** at the top right.
+1. Select **Cases**. At the top right, select **More actions (1)** (the three dots), and then select **Case management settings (2)**.
 
    ![](./media/L04-E1-T3-00-cases-management-settings-link.png)
 
@@ -133,9 +135,9 @@ In this task, you will configure the case template for generic cases. A case tem
 
    ![](./media/L04-E1-T3-02b-custom-field-listed.png)
 
-1. In the left menu, select **Custom statuses**. Under the **New** category, select **Add**.
+1. In the left menu, select **Custom statuses**. Under the **New** category, select **Add custom status**.
 
-1. Enter `Awaiting triage`, select the check mark, and then select **Save**. Confirm that `Awaiting triage` is listed under **New**.
+1. Enter `Awaiting triage`, select the check mark next to the field, and then select **Save** at the bottom of the page. Confirm that `Awaiting triage` is listed under **New**.
 
 1. In the left menu, select **SLA Management (1)**, and then select **Create (2)**.
 
@@ -145,9 +147,11 @@ In this task, you will configure the case template for generic cases. A case tem
 
    ![](./media/L04-E1-T3-04-sla-wizard-policy-name.png)
 
-1. On the **Start & end criteria** step, set the start condition to **Status (1)** **Equals (2)** **New (3)**, and set the end condition to **Status (4)** **Equals (5)** **Closed (6)**. After you select a value, select **Apply**. **Next** stays unavailable until both are set. If the window is small, select the arrow next to **Start criteria** to collapse it, so that **End criteria** moves up. Select **Next**.
+1. On the **Start & end criteria** step, set the start condition to **Status (1)** **Equals (2)** **New (3)**. The value list has check boxes: select the value, and then select **Apply**.
 
    ![](./media/L04-E1-T3-05-sla-wizard-start-criteria.png)
+
+1. Set the end condition to **Status (1)** **Equals (2)** **Closed (3)**, and select **Apply**. **Next** stays unavailable until both conditions are set. If the window is small, select the arrow next to **Start criteria** to collapse it, so that **End criteria** moves up. Select **Next**.
 
    ![](./media/L04-E1-T3-05b-sla-wizard-end-criteria.png)
 
@@ -163,7 +167,7 @@ In this task, you will configure the case template for generic cases. A case tem
 
    ![](./media/L04-E1-T3-08-sla-wizard-recalculate.png)
 
-1. On the **Review & create** step, scroll down the review. Under **Applies to**, confirm that the policy applies to generic cases. Set the policy to **Active** so that it starts evaluating new cases as soon as it is created, and then select **Create (1)**.
+1. On the **Review & create** step, check the summary: **Start criteria** shows **Status is New**, **End criteria** shows **Status is Closed**, and **Timers** shows **exceeded after 60 minutes**. Select **Create (1)**.
 
    ![](./media/L04-E1-T3-08b-sla-wizard-review-create.png)
 
@@ -173,7 +177,7 @@ In this task, you will configure the case template for generic cases. A case tem
 
 1. Select **Cases**, select the **Generic** tab, and select **Create**. In **Case name**, enter `Lab 04 SLA check`, and then select **Save**.
 
-1. In the case list, scroll to the right to the column **SLA: Lab 04 Time to resolve**. The column fills in after about a minute, so select **Refresh** until the new case shows the time left, for example `59 min left` (1). A case whose status is not **New**, such as `Lab 04 generic case`, stays empty.
+1. In the case list, scroll to the right to the column **SLA: Lab 04 Time to resolve (1)**. The column fills in after about a minute, so select **Refresh** until the new case shows the time left, for example `59 min left` **(2)**. A case whose status is not **New**, such as `Lab 04 generic case`, stays empty.
 
    ![](./media/L04-E1-T3-09-sla-column.png)
 
@@ -185,11 +189,11 @@ In this task, you will configure the case template for generic cases. A case tem
 
 In this task, you will create a workbook.
 
-1. In the Defender portal, select **Dashboards & reports** > **Workbooks**. If your portal still shows the **Microsoft Sentinel** section instead, select **Microsoft Sentinel (1)** > **Threat management (2)** > **Workbooks (3)**, as shown below. If **Threat management** is closed, select it to expand it.
+1. In the Defender portal, select **Microsoft Sentinel (1)** > **Threat management (2)** > **Workbooks (3)**. If **Threat management** is closed, select it to expand it.
 
    ![](./media/L04-E2-T1-00-workbooks-navigation.png)
 
-   The **Workbooks (1)** page opens.
+   The **Workbooks** page opens on the **My workbooks (1)** tab.
 
    ![](./media/L04-E2-T1-01-workbooks-list.png)
 
@@ -217,17 +221,19 @@ In this task, you will create a workbook.
 
    ![](./media/L04-E2-T1-06b-apply-changes.png)
 
-1. Select **Done Editing (1)**, and then select **Save (2)**.
+1. Select **Done Editing (1)**.
 
-   ![](./media/L04-E2-T1-04-workbook-edit-mode.png)
+   ![](./media/L04-E2-T1-04-done-editing.png)
 
-   ![](./media/L04-E2-T1-07-done-editing.png)
+1. Select **Save (1)** in the toolbar.
 
-1. In the **Save Workbook** dialog, enter the title (1) `Lab 04 Workbook`, select **Microsoft-Sentinel-Workspace** in **Workspace (2)**, and confirm that **Location (3)** shows the workspace region (**East US** in this lab). The location fills in after a few seconds.
+   ![](./media/L04-E2-T1-07-save.png)
+
+1. In the **Save Workbook** dialog, enter the title (1) `Lab 04 Workbook`, select **Microsoft-Sentinel-Workspace** in **Workspace (2)**, and confirm that **Location (3)** shows the workspace region (**East US** in this lab), and then select **Save (4)**. The location fills in after a few seconds. If it stays empty, select **East US**.
 
    ![](./media/L04-E2-T1-08-save-workbook-dialog.png)
 
-1. Select **Save**. A **Saved successfully** message appears. Select **Workbooks** in the breadcrumb and confirm `Lab 04 Workbook` (1) is listed under **My workbooks**.
+1. A **Saved successfully** message appears. In the left navigation, select **Microsoft Sentinel** > **Threat management** > **Workbooks**, and confirm that `Lab 04 Workbook` **(2)** is listed on the **My workbooks (1)** tab.
 
    ![](./media/L04-E2-T1-08-workbook-listed.png)
 
@@ -245,9 +251,11 @@ In this task, you will manage the workbook.
 
    > **Note:** Some visualizations display only in the Azure portal. If a visualization does not display, select **Open in Azure** in the workbook toolbar.
 
-1. Select **Auto refresh: Off (1)**, and select **5 minutes (2)**. The button now reads **Auto refresh: 5 minutes (3)**. Auto refresh is off by default and turns off again when you close the workbook.
+1. Select **Auto refresh: Off (1)**, and select **5 minutes (2)**.
 
    ![](./media/L04-E2-T2-03-auto-refresh-menu.png)
+
+1. Confirm that the button now reads **Auto refresh: 5 minutes (1)**. Auto refresh is off by default and turns off again when you close the workbook.
 
    ![](./media/L04-E2-T2-04-auto-refresh-5-minutes.png)
 
@@ -255,17 +263,23 @@ In this task, you will manage the workbook.
 
    ![](./media/L04-E2-T2-05-save-as-dialog.png)
 
-1. Select **Workbooks (1)** in the breadcrumb and confirm both `Lab 04 Workbook` and `Lab 04 Workbook Copy` (2) are listed under **My workbooks**.
+1. The copy opens, and the breadcrumb shows **Lab 04 Workbook Copy (1)**.
 
    ![](./media/L04-E2-T2-06-save-as-saved.png)
 
+1. In the left navigation, select **Microsoft Sentinel** > **Threat management** > **Workbooks**, and confirm that both `Lab 04 Workbook` and `Lab 04 Workbook Copy` **(2)** are listed on the **My workbooks (1)** tab.
+
    ![](./media/L04-E2-T2-06b-both-workbooks-listed.png)
 
-1. Select `Lab 04 Workbook Copy` (1) in the list. In the details pane, select **Delete (2)**, and then select **Yes (3)** to confirm. Confirm only `Lab 04 Workbook` (4) remains.
+1. Select the `Lab 04 Workbook Copy` row **(1)** in the list, and then select **Delete (2)** in the details pane.
 
    ![](./media/L04-E2-T2-07-details-pane-delete.png)
 
+1. Select **Yes (1)** to confirm.
+
    ![](./media/L04-E2-T2-07b-delete-confirm.png)
+
+1. Confirm that only `Lab 04 Workbook` **(2)** remains on the **My workbooks (1)** tab.
 
    ![](./media/L04-E2-T2-07c-only-original-remains.png)
 

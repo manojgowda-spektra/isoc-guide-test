@@ -70,7 +70,7 @@ In this task, you will compare built-in and workspace-dependent capabilities.
 
 1. Note that **Content hub** and **CI/CD** show **Depends on deployment target**. Supported Defender-level content can be deployed at tenant scope without a workspace. Workspace-level deployments need an ISOC or Microsoft Sentinel workspace.
 
-1. In the Defender portal tab, select **Content management** > **Content hub** and confirm the page opens. You will use it in Lab 2.
+1. In the Defender portal tab, select **Microsoft Sentinel** > **Content management** > **Content hub** and confirm the page opens. You will use it in Lab 2.
 
 ## Task 4: Review Data Ingestion and Billing
 
@@ -100,7 +100,9 @@ In this task, you will create the ISOC workspace in the Microsoft Defender porta
 
    > **Note:** The **SIEM workspaces** page can show an **Opt in to ISOC** button. Do not select **Opt in to ISOC**. Opting in is meant for existing Microsoft Sentinel deployments. It converts all Microsoft Sentinel workspaces in the tenant to ISOC, and it is permanent and cannot be undone. Learn more: [Transition an existing Microsoft Sentinel deployment to ISOC](https://learn.microsoft.com/en-us/azure/sentinel/transition-existing-sentinel-deployment)
 
-1. Select **+ Create workspace**.
+1. Select **More actions** (**...**) **(1)**, and then select **Create workspace (2)**.
+
+   ![](./media/L01-T5-01-create-workspace-menu.png)
 
 1. In **Subscriptions**, select the Azure subscription for this lab (subscription ID <inject key="SubscriptionID"></inject>). The portal checks your permissions on the subscription.
 
@@ -110,11 +112,15 @@ In this task, you will create the ISOC workspace in the Microsoft Defender porta
 
    > **Note:** If your setup shows different values, write them down and use them wherever the guide says `Microsoft-Sentinel-Workspace` or **East US**.
 
-1. Select **Connect**.
+1. In the **Connect Microsoft Sentinel to Defender** pane, select **Connect (1)**.
 
-1. Wait for provisioning to finish. It can take several minutes. The setup shows **Creating resources** and then **Connecting the workspace**.
+   ![](./media/L01-T5-02-create-workspace-panel.png)
 
-1. When provisioning is complete, a confirmation dialog appears. Select **Close**.
+1. Wait for provisioning to finish. It usually takes one to a few minutes. The setup shows **Creating resources**, **Deploying Microsoft Sentinel** and then **Connecting the workspace**.
+
+1. When the **Your trial is ready** dialog appears, select **Close (1)**.
+
+   ![](./media/L01-T5-03-trial-ready.png)
 
 ## Task 6: Verify the Workspace
 
