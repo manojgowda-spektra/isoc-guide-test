@@ -1,6 +1,6 @@
 # Build a Managed Security Practice: ISOC + Multitenancy + Security Copilot
 
-### Overall Estimated Duration: 6 Hours 10 Minutes
+### Overall Estimated Duration: 7 Hours 10 Minutes
 
 #### Last Updated: 20th December 2026.
 
@@ -51,7 +51,7 @@ Your lab environment is already licensed for every task in this lab. To repeat t
 | Lab 4, Task 11 | Security Copilot promptbooks | Yes, with an included SCU allowance | Provisioned or overage SCUs for more capacity |
 | Lab 5, Tasks 1 to 5 | Microsoft Defender Vulnerability Management and Microsoft Secure Score | Yes (core capabilities) | - |
 | Lab 5, Tasks 6 to 8 | Microsoft Security Exposure Management: critical assets, attack paths and initiatives | Yes | - |
-| Lab 6, Tasks 1 to 3 | Microsoft Perception agents and agentic playbooks | Access: Yes | Pay-as-you-go billing on an Azure subscription |
+| Lab 6, Tasks 1 to 3 | Microsoft Perception agents and agentic playbooks | Access: Yes | The Security Administrator role in Microsoft Entra ID (you assign it to your own account in Lab 6, Task 1), and pay-as-you-go billing on an Azure subscription |
 | Lab 6, Tasks 4 and 5 | Codename MDASH and vulnerability shielding | No | Preview access |
 
 > **Note:** License names and the features that they include change over time. Check current licensing with your Microsoft account team before you buy.

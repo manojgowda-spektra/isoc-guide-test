@@ -252,7 +252,7 @@ In this task, you will run Microsoft's detection test on the lab VM to prove tha
 
    > **Note:** The first time you open **Cases**, a **Welcome to Cases** pop-up can appear. Select **Got it**. If the list shows **No incident cases found**, remove the **Priority score** filter.
 
-1. Select **Refresh** until an incident case for the lab VM appears **(1)**, with the severity **Medium**. Write down the incident case name and **Case ID**. You investigate this incident with Security Copilot in Lab 4, Task 6.
+1. Select **Refresh** until an incident case for the lab VM appears **(1)**, with the severity **Medium**. Write down the incident case name and the number in the **Case ID** column. You investigate this incident with Security Copilot in Lab 4, Task 6.
 
    ![Cases Incident tab with the incident case for the lab VM highlighted](./media/lab1-t5s4.png)
 
@@ -277,7 +277,7 @@ In this task, you will install the Azure Activity solution from Content hub into
 
    - Go to **Assets** > **Devices** and confirm that the lab VM, **labvm (1)**, is listed.
    - If the `DeviceInfo` query in Task 4 returned no results, rerun it now in **Investigation & response** > **Hunting** > **Advanced hunting**.
-   - If no incident case appeared in Task 5, select **Cases** > **Incident** and look for the lab VM's incident case. Write down its name and **Case ID** for Lab 4, Task 6.
+   - If no incident case appeared in Task 5, select **Cases** > **Incident** and look for the lab VM's incident case. Write down its name and the number in the **Case ID** column for Lab 4, Task 6.
 
    ![Device inventory listing the lab VM labvm](./media/lab1-t6s2.png)
 

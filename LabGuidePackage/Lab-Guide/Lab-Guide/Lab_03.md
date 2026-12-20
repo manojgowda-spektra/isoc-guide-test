@@ -386,7 +386,7 @@ In this task, you will run the marked command again and confirm that, without an
 
    ![Cases page with the Incident tab highlighted](./media/lab3-t6s2.png)
 
-1. Select **Refresh (1)** until an incident case **(2)** with the severity **Medium** appears for the lab VM, and then open it. Defender names the case after what it found, for example **Discovery incident on one endpoint**. Write down its **Case ID**. You close this case in Task 8.
+1. Select **Refresh (1)** until an incident case **(2)** with the severity **Medium** appears for the lab VM. Defender names the case after what it found, for example **Discovery incident on one endpoint**. Write down its **Case ID** from the **Case ID** column, and then open the case. You close this case in Task 8.
 
    ![Cases Incident tab with the Refresh button and the new Medium incident case for the lab VM highlighted](./media/lab3-t6s3.png)
 
@@ -510,7 +510,7 @@ In this task, you will open a live response session on the lab VM, the remote sh
 
 In this task, you will check that the tuned detection paged Contoso MSS for the unapproved rule only, close the two test cases with a classification, and remove both test rules from the depot NSG.
 
-1. In the Defender portal, select **Cases** > **Incident**, and select **Refresh (1)**. Find the new `FAB - Inbound rule added to depot NSG` incident case, created after the time you wrote down in Task 4, Step 7. The closed case from Lab 2, Task 7 is older. There is no second new case for `Allow-HTTPS-Depot`. Open the new case **(2)** and write down its **Case ID**, shown as **ID** in the case title.
+1. In the Defender portal, select **Cases** > **Incident**, and select **Refresh (1)**. Find the new `FAB - Inbound rule added to depot NSG` incident case, created after the time you wrote down in Task 4, Step 7. The closed case from Lab 2, Task 7 is older. There is no second new case for `Allow-HTTPS-Depot`. Write down its **Case ID** from the **Case ID** column, and then open the new case **(2)**. The number after **ID** in the case title is the incident ID, which can differ.
 
    ![Cases page with Refresh and the new FAB incident case highlighted](./media/lab3-t8s1.png)
 
@@ -571,7 +571,7 @@ In this task, you will check that the tuned detection paged Contoso MSS for the 
 
    ![Alert page with the Manage alert button highlighted](./media/lab3-t8s9c.png)
 
-   > **Important:** Resolve the recon alert, not the whole case. Defender often adds the recon alert to an existing case for the lab VM, such as the Lab 1 detection test case, and Lab 4, Task 6 and Lab 6, Task 2 still use the other alerts in that case.
+   > **Important:** Resolve the recon alert, not the whole case. Defender often adds the recon alert to an existing case for the lab VM, such as the Lab 1 detection test case, and Lab 4, Task 6 still uses the other alerts in that case.
 
 1. In the **Manage alert** pane, set **Status** to **Resolved**. Open **Classification**, and select **Security testing (1)** under **Informational, expected activity**. The alert uses these older classification names, while the case uses **Benign Positive**.
 
@@ -595,7 +595,7 @@ In this task, you will check that the tuned detection paged Contoso MSS for the 
 
 1. If **SOC optimization** showed no recommendations in Task 1, select **SOC optimization (1)** in the Defender portal again. If a recommendation is listed now, select **View details** on one card and select **Change status** > **Mark as in progress**, as in Task 1. If the list is still empty, continue: recommendations can take up to 48 hours to appear for a new workspace.
 
-   ![Defender portal left menu with SOC optimization highlighted](./media/lab3-t1s2.png)
+   ![Defender portal left menu with SOC optimization highlighted](./media/lab3-t8s11.png)
 
 ## Review
 

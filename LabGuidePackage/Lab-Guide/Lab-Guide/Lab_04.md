@@ -382,7 +382,7 @@ In this task, you will check the Security Copilot capacity that you set up in Ta
 
 In this task, you will investigate the endpoint incident from Lab 1, Task 5 with Security Copilot. Copilot summarizes the incident case, reports the key details of the lab VM, and explains the PowerShell command line, which is the work that takes an analyst the longest on each of Fabrikam's 1,100 monthly alerts.
 
-> **Important:** Do not resolve or classify this incident case or its alerts in this task. In Lab 6, Task 2, the Triage Agent works on the same alert.
+> **Important:** Do not resolve or classify this incident case or its alerts in this task.
 
 1. Return to the Defender portal tab. Select **Cases**, and on the **Incident** tab, open the incident case for the lab VM **(1)** that the detection test raised in Lab 1, Task 5. It has the case name that you wrote down there.
 
@@ -416,7 +416,7 @@ In this task, you will investigate the endpoint incident from Lab 1, Task 5 with
    Analyze this command line from the lab VM and explain what it does, whether it is malicious, and which MITRE ATT&CK techniques it matches: <CommandLine>
    ```
 
-   **Expected Output:** An explanation that the command starts PowerShell with the execution policy bypassed and a hidden window, uses `System.Net.WebClient` to download `1.exe` from `127.0.0.1` to `C:\test-MDATP-test\invoice.exe` and starts it, with techniques such as **T1059.001: PowerShell** and **T1105: Ingress Tool Transfer**.
+   **Expected Output:** An explanation that the command starts PowerShell from `cmd.exe` with the execution policy bypassed and a hidden window, downloads `1.exe` from `127.0.0.1` to `C:\test-MDATP-test\invoice.exe` and starts it, and that this is highly suspicious, with techniques such as **T1059.001: PowerShell** and **T1105: Ingress Tool Transfer**.
 
    ![Security Copilot response explaining the command line and its MITRE ATT&CK techniques](./media/lab4-t6s6.png)
 
@@ -523,7 +523,7 @@ In this task, you will set up the Phishing Triage Agent, report an email as an e
 
    ![Alerts queue with the Email reported by user as malware or phish alert, investigation state No threats found and status Resolved](./media/lab4-t8s12.png)
 
-   > **Note:** Do not wait for the alert. Continue with Task 9. Task 9, step 4 brings you back to it. The alert is also used in Lab 6, Task 2. If no alert appears by then, contact CloudLabs support at cloudlabs-support@spektrasystems.com.
+   > **Note:** Do not wait for the alert. Continue with Task 9. Task 9, step 6 brings you back to it. The alert is also used in Lab 6, Task 2. If no alert appears by then, contact CloudLabs support at cloudlabs-support@spektrasystems.com.
 
 ## Task 9: Act on the Threat Intelligence Brief and Review the Dynamic Threat Detection Agent
 
@@ -553,7 +553,7 @@ In this task, you will read the brief that the Threat Intelligence Briefing Agen
 
    > **Note:** In a new tenant, **Security Copilot** is usually not in the list, because the agent has not found a missed threat yet. That is the expected result. If an alert exists, open it and review the summary, the mapped MITRE ATT&CK techniques and the recommended actions. They are AI-generated, so check them before you act.
 
-1. Return to the reported email incident from Task 8, step 12, and check the **Security Alert Triage Agent** card. If the alert has not appeared yet, note it for Lab 6, Task 2, which tells you what to do.
+1. Return to the reported email incident from Task 8, step 13, and check the **Phishing Triage Agent** card. If the alert has not appeared yet, note it for Lab 6, Task 2, which tells you what to do.
 
 ## Task 10: Turn the Attacker's IP Address into Threat Intelligence
 

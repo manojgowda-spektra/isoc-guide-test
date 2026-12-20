@@ -367,7 +367,7 @@ In this task, you will find the alert that your simulated attack raised, confirm
 
    ![Defender portal left menu with Cases highlighted and the Incident tab of the Cases page](./media/lab2-t5s1.png)
 
-1. Select **Refresh (1)** until the `FAB - Inbound rule added to depot NSG` incident case appears, and then select its name **(2)** to open it. Write down its **Case ID**. You work this case in Task 7.
+1. Select **Refresh (1)** until the `FAB - Inbound rule added to depot NSG` incident case appears. Write down its **Case ID** from the **Case ID** column, and then select its name **(2)** to open it. You work this case in Task 7.
 
    ![Incident cases list with the Refresh button and the FAB - Inbound rule added to depot NSG case highlighted](./media/lab2-t5s2.png)
 
@@ -408,6 +408,13 @@ In this task, you will find the alert that your simulated attack raised, confirm
 1. In the **Delete security rule** dialog, select **Yes**. Confirm that only the default rules remain. The portal records the deletion as a change to the network security group (`NETWORKSECURITYGROUPS/WRITE`), not as a new security rule, so it does not raise a second alert.
 
    ![Delete security rule dialog with the Yes button highlighted](./media/lab2-t5s8y.png)
+
+> **Congratulations** on completing the task! Now, it's time to validate it. Here are the steps:
+> - Hit the Validate button for the corresponding task. If you receive a success message, you can proceed to the next task.
+> - If not, carefully read the error message and retry the step, following the instructions in the lab guide.
+> - If you need any assistance, please contact us at cloudlabs-support@spektrasystems.com. We are available 24/7 to help.
+
+<validation step="c7fe7bd7-ad01-4471-b09f-fb5f9b65aa0f" />
 
 ## Task 6: Configure the Case Template for Fabrikam
 
@@ -730,6 +737,13 @@ In this task, you will build the weekly report that shows Fabrikam what happened
    ![My workbooks tab with only Fabrikam weekly security report listed](./media/lab2-t9s19.png)
 
    > **Note:** If the playbook run failed in Task 5, open the depot NSG alert and check for the `Contoso MSS enrichment` comment. If it is still missing, contact CloudLabs support at cloudlabs-support@spektrasystems.com.
+
+> **Congratulations** on completing the task! Now, it's time to validate it. Here are the steps:
+> - Hit the Validate button for the corresponding task. If you receive a success message, you can proceed to the next task.
+> - If not, carefully read the error message and retry the step, following the instructions in the lab guide.
+> - If you need any assistance, please contact us at cloudlabs-support@spektrasystems.com. We are available 24/7 to help.
+
+<validation step="3a827bb7-5e81-4f49-9cf2-561ff225b947" />
 
 ## Review
 
