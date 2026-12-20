@@ -1,33 +1,36 @@
 # Build a Managed Security Practice: ISOC + Multitenancy + Security Copilot
 
-### Overall Estimated Duration: 4 Hours
+### Overall Estimated Duration: 6 Hours 10 Minutes
 
-#### Last Updated: 17th December 2026.
+#### Last Updated: 20th December 2026.
 
 ## Overview
 
-In this hands-on lab, you will work as an analyst at a managed security service provider (MSSP). You will create an Integrated Security Operations Center (ISOC) workspace in Microsoft Defender, and extend it with a Content hub solution, a data connector, content deployed as code, and User and Entity Behavior Analytics (UEBA). You will automate response with an automation rule and a playbook generated from natural language, work incident and generic cases with a custom field, a custom status and an SLA policy, and build a workbook. You will investigate threats with Intel explorer, threat analytics reports and threat intelligence queries. You will then use multitenant management to operate across customer tenants, review how Microsoft Security Copilot and its agents scale analyst capacity, and explore how ISOC is the foundation for agentic security operations with Microsoft Perception, Codename MDASH and vulnerability shielding.
+In this hands-on lab, you are a security analyst at **Contoso Managed Security Services (Contoso MSS)**, a managed security service provider. Contoso MSS has just signed **Fabrikam Logistics**: 2,400 employees, 14 regional depots, Microsoft 365 E5 and one Azure subscription for its depot systems. Fabrikam receives 1,100 alerts a month, closes 62% of them without investigation and takes 9 hours on average to acknowledge one. Contoso MSS takes over Fabrikam's 24x7 monitoring next Monday, without a separate SIEM, and has promised to resolve high severity cases within 4 hours.
+
+You work in Fabrikam's tenant with the access Fabrikam granted. Across six connected hands-on labs, you onboard Fabrikam to the Integrated Security Operations Center (ISOC) in Microsoft Defender, bring in its Azure activity, detect and automatically enrich a simulated attack, work the resulting cases to the SLA, tune detections and respond on Fabrikam's devices, hunt for a threat actor that targets transportation companies, reduce Fabrikam's exposure, and then scale the service with Microsoft Security Copilot, its agents and Microsoft Perception. Each lab uses what you built in the previous one.
 
 ## Objectives
 
 In this lab, you will:
 
-- Understand ISOC capabilities, eligibility, and data ingestion and billing, and create an ISOC workspace.
-- Extend ISOC with Content hub, data connectors, CI/CD content deployment and UEBA.
-- Automate incident response with an analytics rule, an automation rule and a generated playbook.
-- Manage incident and generic cases, configure a case template with an SLA policy, and create workbooks.
-- Investigate threats with Intel explorer, threat analytics and threat intelligence queries.
-- Operate across tenants with multitenant management, and review Security Copilot, its agents and agentic security operations.
+- Onboard a device to Microsoft Defender for Endpoint, create an ISOC workspace and run a safe detection test.
+- Connect Azure Activity data, create a detection rule and add UEBA to the Microsoft 365 E5 data.
+- Simulate an attack in Azure and respond automatically with an automation rule and a playbook generated from natural language.
+- Work incident and generic cases against an SLA policy, and build a customer report workbook.
+- Tune a detection with a watchlist, create a custom detection with an automatic response, and use live response on a device.
+- Hunt for a threat actor with Intel explorer, threat analytics and threat intelligence queries, and turn an attacker's IP address into a custom indicator.
+- Prioritize vulnerabilities, request remediation, classify critical assets and review attack paths and initiatives.
+- Investigate incidents with Security Copilot and its agents, and run Microsoft Perception agents and an agentic playbook on the same cases.
 
 ## Pre-requisites
 
 Participants should have:
 
-- Basic understanding of security operations center (SOC) workflows, such as alerts, incidents and investigations.
-- Familiarity with the Microsoft Defender portal and Microsoft Sentinel.
+- Experience with security operations workflows, such as alerts, incidents and investigations.
+- Familiarity with the Microsoft Defender portal and basic navigation in the Azure portal.
 - Basic knowledge of Kusto Query Language (KQL).
-- Awareness of how an MSSP delivers security services to multiple customer tenants.
-- Familiarity with Microsoft Entra ID and Azure subscriptions.
+- Awareness of how a managed security service provider delivers security services to customers.
 
 ## License Requirements
 
@@ -35,71 +38,77 @@ Your lab environment is already licensed for every task in this lab. To repeat t
 
 | Lab and task | Capability used | Included in Microsoft 365 E5 | If not included, you also need |
 | --- | --- | --- | --- |
-| Lab 1, Tasks 1 to 6 | ISOC workspace (Microsoft Sentinel in the Microsoft Defender portal) | Yes | An Azure subscription for the workspace |
-| Lab 2, Tasks 1 to 3 | Content hub, data connectors and Repositories (CI/CD) | Yes | An Azure DevOps organization with billing set up |
-| Lab 2, Task 4 | User and Entity Behavior Analytics (UEBA) | No | UEBA is an optional paid Microsoft Sentinel capability, billed to the Azure subscription |
-| Lab 3, Tasks 1 to 4 | Analytics rule, automation rule and playbook | Yes | - |
-| Lab 4, Tasks 1 to 5 | Cases, case templates, SLA policies and workbooks | Yes | - |
-| Lab 5, Tasks 1 to 5 | Threat intelligence, Intel explorer and threat analytics | Yes | Microsoft Defender for Endpoint with onboarded devices, to see the endpoint cards |
-| Lab 6, Tasks 1 to 7 | Multitenant management | Yes | Delegated access (GDAP or Microsoft Entra B2B) to at least one customer tenant |
-| Lab 7, Tasks 1 to 6 | Microsoft Security Copilot and Security Copilot agents | Yes, with an included SCU allowance | Without Microsoft 365 E5 or E7: provisioned (and optional overage) Security Compute Units (SCUs) |
-| Lab 8, Tasks 1 to 6 | Microsoft Perception, Codename MDASH and vulnerability shielding | No | Microsoft Perception set up for the tenant, the Risk Reduction Agent for vulnerability shielding (public preview), and Microsoft approval for Codename MDASH |
+| Lab 1, Tasks 1 to 5 | Device onboarding (Microsoft Defender for Endpoint) and the ISOC workspace | Yes | An Azure subscription for the workspace |
+| Lab 1, Tasks 6 to 8 | Content hub, the Azure Activity data connector and an analytics rule | Yes | - |
+| Lab 1, Task 9 | User and Entity Behavior Analytics (UEBA) | No | UEBA is an optional paid Microsoft Sentinel capability, billed to the Azure subscription |
+| Lab 2, Tasks 1 to 5 | Network security group, integration profile, playbook and automation rule | Yes | - |
+| Lab 2, Tasks 6 to 9 | Cases, case templates, SLA policies and workbooks | Yes | - |
+| Lab 3, Tasks 1 to 4 | SOC optimization, watchlists and analytics rule tuning | Yes | - |
+| Lab 3, Tasks 5 to 8 | Custom detection rules, automated response actions and live response | Yes | - |
+| Lab 4, Tasks 1 to 4 | Threat intelligence, Intel explorer, threat analytics and the Threat Intelligence Briefing Agent | Yes | The agent uses Security Compute Units (SCUs) |
+| Lab 4, Tasks 5 to 9 | Microsoft Security Copilot in Defender and Security Copilot agents | Yes, with an included SCU allowance | Provisioned or overage SCUs for more capacity |
+| Lab 4, Task 10 | Custom threat intelligence indicators and a threat intelligence analytics rule | Yes | - |
+| Lab 4, Task 11 | Security Copilot promptbooks | Yes, with an included SCU allowance | Provisioned or overage SCUs for more capacity |
+| Lab 5, Tasks 1 to 5 | Microsoft Defender Vulnerability Management and Microsoft Secure Score | Yes (core capabilities) | - |
+| Lab 5, Tasks 6 to 8 | Microsoft Security Exposure Management: critical assets, attack paths and initiatives | Yes | - |
+| Lab 6, Tasks 1 to 3 | Microsoft Perception agents and agentic playbooks | Access: Yes | Pay-as-you-go billing on an Azure subscription |
+| Lab 6, Tasks 4 and 5 | Codename MDASH and vulnerability shielding | No | Preview access |
 
-> **Note:** License names and the features that they include change over time. Before you buy, check the current [ISOC overview](https://learn.microsoft.com/en-us/defender-xdr/isoc-overview), [Microsoft Sentinel pricing](https://azure.microsoft.com/pricing/details/microsoft-sentinel/) and [Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot) pages.
+> **Note:** License names and the features that they include change over time. Check current licensing with your Microsoft account team before you buy.
 
 ## Architecture
 
-This architecture shows how an MSSP analyst signs in from the lab virtual machine and creates an ISOC workspace in Microsoft Defender. The workspace ingests data through Content hub, data connectors and CI/CD, and powers UEBA, automation, cases, workbooks and threat intelligence. The MSSP then uses multitenant management to operate across customer tenants, and Security Copilot, Microsoft Perception and Codename MDASH to scale the practice with agents.
+You sign in from the lab virtual machine to the Microsoft Defender portal in Fabrikam's tenant. The lab VM is onboarded to Defender for Endpoint, so its data is available in ISOC without a connector. The Azure Activity connector brings in changes to Fabrikam's depot network, where a detection rule catches a simulated attack and an automation rule runs a generated playbook. The resulting cases are worked to a 4-hour SLA and reported in a workbook. A watchlist tunes the detection, and a custom detection responds on the lab VM automatically. Threat intelligence is hunted against the same data, and exposure management shows which weaknesses on Fabrikam's devices to fix first. Security Copilot, its agents and Microsoft Perception then investigate the same cases.
 
 ## Architecture Diagram
 
-![](./media/architecture-diagram.png)
+![Architecture diagram: the analyst signs in from the lab VM, ISOC ingests Defender and Azure Activity data, detections and automation create enriched cases, and Security Copilot and Perception agents investigate them](./media/architecture-diagram.png)
 
 ## Explanation of Components
 
 The architecture for this lab involves the following key components:
 
-- **MSSP Analyst:** The lab user who signs in with the provided email and Temporary Access Pass and performs every task.
+- **Contoso MSS analyst:** You, signed in with the provided email and Temporary Access Pass.
 
-- **Windows Lab VM:** The virtual machine with Microsoft Edge that you use to sign in to the portals.
+- **Windows Lab VM:** The virtual machine with Microsoft Edge that you use for every portal, and the device you onboard to Defender for Endpoint.
 
-- **Microsoft Entra ID:** Authenticates the lab user and holds the roles and app consent that the labs use.
+- **Microsoft Entra ID:** Authenticates you and holds the roles and app consent that the labs use.
 
-- **Microsoft Defender portal:** The unified portal at security.microsoft.com where ISOC runs.
+- **Microsoft Defender portal:** The portal at security.microsoft.com where ISOC runs.
 
 - **ISOC workspace:** Microsoft Sentinel on a Log Analytics workspace, created and managed from the Defender portal.
 
-- **Content hub and data connectors:** Install solutions and connect data sources, such as Azure Activity, to the workspace.
+- **Depot network security group:** An Azure network security group where you simulate an attacker opening RDP to the internet.
 
-- **Azure DevOps:** Hosts the repository that deploys analytics rules to the workspace through Repositories (CI/CD).
+- **Azure Activity connector:** Brings Fabrikam's Azure control plane changes into the workspace.
 
 - **UEBA:** User and Entity Behavior Analytics, which builds behavior profiles from the Microsoft XDR data sources.
 
-- **Analytics rule and automation rule:** Raise a test alert and run a response playbook when it fires.
+- **Analytics rule and automation rule:** Detect the network change and run a playbook when the alert is created.
 
-- **Generated playbook:** A playbook generated from natural language, which calls Microsoft Graph through an integration profile.
+- **Generated playbook:** A playbook generated from natural language, which comments on the alert through a Microsoft Graph integration profile.
 
-- **Cases:** Incident and generic cases with a custom field, a custom status and an SLA policy.
+- **Cases with SLA:** Incident and generic cases with a custom field, a custom status and a 4-hour SLA policy.
 
-- **Workbooks:** Interactive reports under Microsoft Sentinel > Threat management.
+- **Workbook:** The Fabrikam weekly security report.
 
-- **Threat intelligence:** Intel explorer, threat analytics reports and threat intelligence tables in advanced hunting.
+- **Watchlist and custom detection:** A watchlist of approved changes that tunes the depot rule, and a custom detection that scans the lab VM automatically.
 
-- **Multitenant management:** The portal at mto.security.microsoft.com, where you manage incidents, cases, hunting and content across tenants.
+- **Threat intelligence:** Intel explorer, threat analytics reports and threat intelligence tables in advanced hunting, plus a custom indicator for the attacker's IP address.
 
-- **Customer tenants:** Tenants that the MSSP manages through GDAP, Microsoft Entra B2B and governance relationships.
+- **Exposure management:** Vulnerability recommendations, remediation requests, critical asset classification, attack paths and initiatives for Fabrikam's devices.
 
-- **Security Copilot:** Generative AI for security, with SCU capacity and agents in the Defender portal.
+- **Security Copilot in Defender and its agents:** Incident summaries, script analysis, the query assistant, the Security Alert Triage Agent and the Threat Intelligence Briefing Agent.
 
-- **Microsoft Perception:** Red, blue and green team agents that work on ISOC signals and cases.
+- **Microsoft Perception:** Agents and agentic playbooks that work on ISOC alerts and cases.
 
-- **Codename MDASH and vulnerability shielding:** Preview capabilities for AI-driven code vulnerability scanning and protecting unpatched devices.
+- **Codename MDASH and vulnerability shielding:** Preview capabilities for AI-validated code scanning in Exposure management, and for temporary protection of vulnerable servers until they are patched.
 
 ## Accessing Your Lab Environment
 
 Once you're ready to dive in, your virtual machine and **Guide** will be right at your fingertips within your web browser.
 
-![](./media/n10.png)
+![Lab environment with the virtual machine and the Guide tab](./media/n10.png)
 
 ## Virtual Machine & Lab Guide
 
@@ -109,43 +118,31 @@ Your virtual machine is your workhorse throughout the workshop. The guide is you
 
 To adjust the zoom level for the environment page, click the **A↕ : 100%** icon located next to the timer in the lab environment.
 
-![](./media/gs2.png)
+![Zoom level options](./media/gs2.png)
 
 ## Exploring Your Lab Resources
 
 To get a better understanding of your lab resources and credentials, navigate to the **Environment** tab.
 
-![](./media/gs3.png)
+![Environment tab](./media/gs3.png)
 
 ## Managing Your Virtual Machine
 
 Feel free to **start, restart, or stop (2)** your virtual machine as needed from the **Resources (1)** tab. Your experience is in your hands!
 
-![](./media/gs5.png)
+![Resources tab with the virtual machine actions](./media/gs5.png)
 
 ## Utilizing the Split Window Feature
 
 For convenience, you can open the lab guide in a separate window by selecting the **Split Window** button from the top right corner.
 
-![](./media/gs4.png)
+![Split Window button](./media/gs4.png)
 
 ## Resize the Virtual Machine View
 
 Use the **slider (three vertical dots)** located between the **Virtual Machine** and the **Lab Guide** panes to adjust the display size, allowing you to customize the layout based on your preference.
 
-![](./media/ss12.png)
-
-## Let's Get Started with the Microsoft Defender Portal
-
-1. On your virtual machine, open **Microsoft Edge** and go to `https://security.microsoft.com`.
-
-1. When prompted, sign in with the credentials from the **Environment** tab.
-
-   - **Email:** <inject key="AzureAdUserEmail"></inject>
-
-   - **Temporary Access Pass:** <inject key="AzureAdUserPassword"></inject>
-
-1. If a **Save your password?** prompt appears, select **Not now**. When **Stay signed in?** appears, select **Yes**.
+![Slider between the virtual machine and the lab guide](./media/ss12.png)
 
 ## Support Contact
 
@@ -158,6 +155,6 @@ Learner Support Contacts:
 
 Click **Next >>** from the bottom right corner to embark on your Lab journey!
 
-![](./media/gs12.png)
+![Next button](./media/gs12.png)
 
 ### Happy Learning!!
